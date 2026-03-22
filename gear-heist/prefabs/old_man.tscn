@@ -1,0 +1,48 @@
+[gd_scene load_steps=8 format=3 uid="uid://drbh702myqqcb"]
+
+[ext_resource type="Script" uid="uid://cd5bo3yulingj" path="res://scripts/npc.gd" id="1_k0y8h"]
+[ext_resource type="Texture2D" uid="uid://yq6hvpofuspl" path="res://assets/animations/old_man_walk.png" id="2_obig8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ikuyy"]
+atlas = ExtResource("2_obig8")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_30p6m"]
+atlas = ExtResource("2_obig8")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jqt0d"]
+atlas = ExtResource("2_obig8")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q0elq"]
+atlas = ExtResource("2_obig8")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7b0wa"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ikuyy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_30p6m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jqt0d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q0elq")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[node name="Old Man" type="CharacterBody2D" groups=["npc"]]
+script = ExtResource("1_k0y8h")
+base_speed = 60
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_7b0wa")
+animation = &"walk"

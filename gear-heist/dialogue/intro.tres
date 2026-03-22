@@ -1,0 +1,13 @@
+[gd_resource type="JSON" format=3 uid="uid://cc0op50nj84ga"]
+
+[resource]
+data = [{
+"speaker": "Guard",
+"text": "Halt!"
+}, {
+"speaker": "Player",
+"text": "What's going on?"
+}, {
+"speaker": "Guard",
+"text": "The town is under attack!"
+}]

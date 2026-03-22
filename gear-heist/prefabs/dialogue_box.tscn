@@ -1,0 +1,29 @@
+[gd_scene load_steps=2 format=3 uid="uid://w54puxrmxior"]
+
+[ext_resource type="Script" uid="uid://hb2nv1xdg17v" path="res://scripts/dialogue_box.gd" id="1_b2gcd"]
+
+[node name="DialogueBox" type="CanvasLayer"]
+script = ExtResource("1_b2gcd")
+
+[node name="Panel" type="Panel" parent="."]
+offset_left = 358.0
+offset_top = 512.0
+offset_right = 858.0
+offset_bottom = 632.0
+
+[node name="Speaker" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 5.0
+offset_right = 101.0
+offset_bottom = 28.0
+text = "Kryton Bess"
+
+[node name="Text" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 33.0
+offset_right = 483.0
+offset_bottom = 105.0
+text = "Hey how's it going?"
+autowrap_mode = 2

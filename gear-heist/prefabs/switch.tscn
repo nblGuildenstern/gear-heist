@@ -1,0 +1,35 @@
+[gd_scene load_steps=6 format=3 uid="uid://c0rkpxnfdubkb"]
+
+[ext_resource type="Script" uid="uid://bqlvf80mjlsnh" path="res://scripts/switch.gd" id="1_q540c"]
+[ext_resource type="Texture2D" uid="uid://bn2tlqnumew1k" path="res://assets/Tiles/Grasslands Temple.png" id="2_atc5g"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qbugq"]
+size = Vector2(43, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_20b6o"]
+atlas = ExtResource("2_atc5g")
+region = Rect2(192, 224, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_btdc0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_20b6o")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Switch" type="Area2D"]
+script = ExtResource("1_q540c")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-2.5, -8)
+shape = SubResource("RectangleShape2D_qbugq")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_btdc0")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
